@@ -1,0 +1,31 @@
+{% component post_list(pages) %}
+<ol class="route">
+  {% for p in pages %}
+  <li>
+    <a href="{{ p.permalink }}">{{ p.title }}</a>
+    {% if p.date %}<time datetime="{{ p.date }}">{{ p.date | date(format="%-d %b %Y") }}</time>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% endcomponent post_list %}
+
+{% component line(kind: string, name: string, url: string, pages: array = [], empty: string = "") %}
+<section class="line {{ kind }}" aria-label="{{ name }}">
+  <h2><a href="{{ url }}">{{ name }}</a></h2>
+  <ol>
+    {% for p in pages[:3] %}
+    <li><a href="{{ p.permalink }}">{{ p.title }}</a></li>
+    {% else %}
+    <li><a href="{{ url }}">{{ empty }}</a></li>
+    {% endfor %}
+  </ol>
+</section>
+{% endcomponent line %}
+
+{% component social_links(socials) %}
+<ul class="socials">
+  {% for s in socials %}{% if s.url %}
+  <li><a href="{{ s.url }}" target="_blank" rel="me noopener" aria-label="{{ s.name }}" title="{{ s.name }}">{{ load_data(path="templates/icons/" ~ (s.name | lower) ~ ".svg") | safe }}</a></li>
+  {% endif %}{% endfor %}
+</ul>
+{% endcomponent social_links %}

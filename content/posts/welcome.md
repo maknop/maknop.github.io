@@ -1,8 +1,8 @@
 ---
 title: "Welcome to My Blog"
 date: 2026-01-14
-draft: false
-tags: ["welcome", "introduction"]
+taxonomies:
+  tags: ["welcome", "introduction"]
 ---
 
 Welcome to my new blog! This is my first post, and I'm excited to start sharing my thoughts and experiences with you.

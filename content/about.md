@@ -1,6 +1,7 @@
 ---
 title: "About"
 date: 2026-01-14
+template: "about.html"
 draft: false
 ---
 
