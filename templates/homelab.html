@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+{% block line %}homelab{% endblock line %}
+{% block content %}
+<h1>{{ page.title }}</h1>
+{{ page.content | safe }}
+<iframe class="diagram" src="/homelab/diagram.html" title="Homelab network diagram"></iframe>
+<script>
+  // Same-origin frame, so size it to its content and avoid a second scrollbar.
+  const frame = document.querySelector(".diagram");
+  const watch = () => {
+    const body = frame.contentDocument.body;
+    new ResizeObserver(() => frame.style.height = frame.contentDocument.documentElement.offsetHeight + "px").observe(body);
+  };
+  frame.addEventListener("load", watch);
+</script>
+{% endblock content %}

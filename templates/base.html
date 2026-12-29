@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{{ config.description }}">
+  <meta name="color-scheme" content="dark light">
+  <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
+  <link rel="alternate" type="application/rss+xml" title="{{ config.title }}" href="{{ get_url(path='rss.xml') }}">
+  <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <script>if (localStorage.theme) document.documentElement.dataset.theme = localStorage.theme;</script>
+</head>
+<body class="{% block line %}home{% endblock line %}">
+  <header>
+    <a class="brand" href="/"><span aria-hidden="true"></span>{{ config.extra.author }}</a>
+    <nav aria-label="Main">
+      <a class="about" href="/about/">About</a>
+      <a class="writing" href="/posts/">Posts</a>
+      <a class="homelab" href="/homelab/">Homelab</a>
+      <a class="travel" href="/travel/">Travel</a>
+      <button id="theme" type="button" aria-label="Switch between light and dark">◐</button>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock content %}
+  </main>
+  <footer><small>End of the line · © {{ now() | date(format="%Y") }} {{ config.extra.author }}</small></footer>
+  <script>
+    document.getElementById("theme").onclick = () => {
+      const root = document.documentElement;
+      const light = root.dataset.theme
+        ? root.dataset.theme === "light"
+        : matchMedia("(prefers-color-scheme: light)").matches;
+      root.dataset.theme = localStorage.theme = light ? "dark" : "light";
+    };
+  </script>
+</body>
+</html>

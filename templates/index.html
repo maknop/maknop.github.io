@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+{% set avatar = resize_image(path=config.extra.avatar, width=360, height=360, op="fill", format="webp", quality=85) %}
+<div class="hub">
+  <img src="{{ avatar.url }}" alt="{{ config.extra.author }}" width="150" height="150">
+  <div>
+    <p class="eyebrow">You are here</p>
+    <h1>{{ config.extra.author }}</h1>
+    <p>{{ config.extra.tagline }}. Pick a line.</p>
+    {{<social_links socials={config.extra.socials} />}}
+  </div>
+</div>
+{% set posts = get_section(path="posts/_index.md") %}
+{% set travel = get_section(path="travel/_index.md") %}
+<div class="map">
+  {{<line kind="about" name="About" url="/about/" empty="Who runs this railway" />}}
+  {{<line kind="writing" name="Posts" url="/posts/" pages={posts.pages} empty="First post soon" />}}
+  {{<line kind="homelab" name="Homelab" url="/homelab/" empty="How a request gets in" />}}
+  {{<line kind="travel" name="Travel" url="/travel/" pages={travel.pages} empty="Next stop to be announced" />}}
+</div>
+{% endblock content %}

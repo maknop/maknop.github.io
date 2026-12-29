@@ -1,0 +1,22 @@
+base_url = "https://mknop.dev"
+title = "My Personal Website"
+description = "Welcome to my personal website and blog"
+default_language = "en"
+generate_feeds = true
+feed_filenames = ["rss.xml"]
+taxonomies = [{ name = "tags", feed = true }]
+
+[markdown]
+render_emoji = true
+
+[extra]
+author = "Matt Knop"
+tagline = "Welcome to my corner of the internet"
+avatar = "assets/avatar.jpg"  # refreshed from GitHub on each deploy
+
+# Profile links. An empty url is hidden.
+socials = [
+  { name = "GitHub", url = "https://github.com/maknop" },
+  { name = "LinkedIn", url = "https://www.linkedin.com/in/maknop/" },
+  { name = "Bluesky", url = "https://bsky.app/profile/mknop.dev" },
+]
