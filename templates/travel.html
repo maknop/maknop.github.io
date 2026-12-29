@@ -5,18 +5,28 @@
 <h1>{{ section.title }}</h1>
 <p>{{ section.description }}</p>
 {% if section.pages %}
-<div class="grid">
-  {% for trip in section.pages %}
+{# Pages arrive newest first, so start a new group whenever the year changes. #}
+{% set_global current = 0 %}
+{% for trip in section.pages %}
+  {% if trip.year != current %}
+    {% if current != 0 %}</div></details>{% endif %}
+    <details class="year" open>
+    <summary><h2>{{ trip.year }}</h2></summary>
+    <div class="grid">
+    {% set_global current = trip.year %}
+  {% endif %}
   <a class="card" href="{{ trip.permalink }}">
     {% if trip.extra.photos %}
     {% set cover = resize_image(path=trip.extra.photos[0].file, width=600, height=400, op="fill", format="webp", quality=80) %}
     <img src="{{ cover.url }}" alt="" width="{{ cover.width }}" height="{{ cover.height }}" loading="lazy">
     {% endif %}
     <strong>{{ trip.title }}</strong>
+    {% if trip.date %}<time datetime="{{ trip.date }}">{{ trip.date | date(format="%B %Y") }}</time>{% endif %}
     <span>{{ trip.description or "" }}</span>
   </a>
-  {% endfor %}
+{% endfor %}
 </div>
+</details>
 {% else %}
 <p>Trips coming soon.</p>
 {% endif %}
