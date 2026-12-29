@@ -12,10 +12,11 @@
 </div>
 {% set posts = get_section(path="posts/_index.md") %}
 {% set travel = get_section(path="travel/_index.md") %}
+{% set projects = get_section(path="projects/_index.md") %}
 <div class="map">
   {{<line kind="about" name="About" url="/about/" empty="Who runs this railway" />}}
   {{<line kind="writing" name="Posts" url="/posts/" pages={posts.pages} empty="First post soon" />}}
-  {{<line kind="homelab" name="Homelab" url="/homelab/" empty="How a request gets in" />}}
+  {{<line kind="projects" name="Projects" url="/projects/" pages={projects.pages} empty="Under construction" />}}
   {{<line kind="travel" name="Travel" url="/travel/" pages={travel.pages} empty="Next stop to be announced" />}}
 </div>
 {% endblock content %}
